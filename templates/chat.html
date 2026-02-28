@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Room</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container card" style="padding:0; overflow:hidden;">
+        <div class="chat-header">
+            <h3>Global Chat</h3>
+            <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                Logged in as <b style="color: var(--primary-color);">{{ display_name }}</b>
+                <a href="/login" style="margin-left: 10px; font-size: 0.8rem; color: var(--error-color);">Logout</a>
+            </div>
+        </div>
+
+        <div id="messages" class="chat-messages">
+            {% for msg in messages %}
+            <div class="message-bubble {% if msg.sender_id == user_id %}my-message{% else %}other-message{% endif %}">
+                <span class="sender-name">{{ msg.sender_name }}</span>
+                {{ msg.content }}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="chat-input-area">
+            <input id="messageInput" type="text" placeholder="Type a message..." autocomplete="off">
+            <button id="sendBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="{{ url_for('static', filename='socket.io.js') }}"></script>
+    <script>
+        const USER_ID = "{{ user_id }}";
+        const DISPLAY_NAME = "{{ display_name }}";
+    </script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+
+</body>
+
+</html>
